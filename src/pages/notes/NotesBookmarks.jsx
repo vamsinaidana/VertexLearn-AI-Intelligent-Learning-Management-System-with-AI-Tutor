@@ -1,7 +1,7 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import {
   NotebookPen, Bookmark, BookmarkCheck, Plus, Trash2,
-  Search, BookOpen, Sparkles, CalendarDays, X,
+  BookOpen, Sparkles, CalendarDays, X,
   GraduationCap, CheckCircle2
 } from "lucide-react";
 import { courses } from "../../data/courses";

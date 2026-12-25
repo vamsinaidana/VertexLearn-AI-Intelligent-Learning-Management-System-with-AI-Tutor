@@ -1,6 +1,6 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
-  ClipboardList, Clock, CheckCircle, Send, Search,
+  ClipboardList, Clock, CheckCircle, Send,
   FileText, Award, Sparkles, X, BookOpen, RotateCcw
 } from "lucide-react";
 

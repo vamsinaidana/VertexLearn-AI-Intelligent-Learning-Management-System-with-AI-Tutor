@@ -1,6 +1,6 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import {
-  Brain, Send, Sparkles, BookOpen, GraduationCap,
+  Brain, Send, BookOpen, GraduationCap,
   ClipboardList, RefreshCw, Bot, User, Lightbulb
 } from "lucide-react";
 

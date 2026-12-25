@@ -1,4 +1,5 @@
-﻿import {
+﻿import { useState } from "react";
+import {
   BookOpen, Trophy, TrendingUp, Play, CalendarDays,
   ArrowRight, Target, CheckCircle2, ClipboardList,
   Brain, GraduationCap, Sparkles
@@ -96,12 +97,12 @@ export default function Dashboard() {
     },
   ];
 
-  const today = new Date().toLocaleDateString("en-IN", {
+  const [today] = useState(() => new Date().toLocaleDateString("en-IN", {
     weekday: "long",
     day: "numeric",
     month: "long",
     year: "numeric",
-  });
+  }));
 
   const learningCourses = enrolledCourses
     .filter((course) => getProgress(course.id) < 100)
@@ -416,4 +417,5 @@ export default function Dashboard() {
     </div>
   );
 }
+
 

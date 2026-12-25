@@ -1,7 +1,7 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import {
   BookOpen, Play, Clock3, CheckCircle2,
-  GraduationCap, Search, Sparkles,
+  GraduationCap, Sparkles,
   TrendingUp, RotateCcw, Trophy
 } from "lucide-react";
 import { courses } from "../../data/courses";

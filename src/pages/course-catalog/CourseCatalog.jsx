@@ -1,6 +1,6 @@
-﻿import { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
-  Search, BookOpen, Clock3, Star, Users,
+  BookOpen, Clock3, Star, Users,
   CheckCircle2, SlidersHorizontal, GraduationCap,
   Sparkles, RotateCcw, BookMarked
 } from "lucide-react";

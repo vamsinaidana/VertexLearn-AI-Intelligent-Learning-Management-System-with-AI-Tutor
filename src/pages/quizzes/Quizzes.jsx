@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Clock3,
   Trophy,
@@ -113,11 +113,10 @@ export default function Quizzes() {
     }
   });
 
-  const questions = activeQuiz?.questions || [];
+  const questions = useMemo(() => activeQuiz?.questions || [], [activeQuiz]);
   const question = questions[currentQuestion];
-  const isFinished = Boolean(result);
 
-  function finishQuiz() {
+  const finishQuiz = useCallback(() => {
     if (!activeQuiz || result) return;
 
     const correct = questions.filter(
@@ -136,29 +135,22 @@ export default function Quizzes() {
     setAttempts(updatedAttempts);
     localStorage.setItem("lms-quiz-attempts", JSON.stringify(updatedAttempts));
     setResult(attempt);
-  }
+  }, [activeQuiz, result, questions, answers, attempts]);
 
   useEffect(() => {
     if (!activeQuiz || result || timeLeft <= 0) return;
 
-    const timer = setInterval(() => {
-      setTimeLeft((previous) => {
-        if (previous <= 1) {
-          clearInterval(timer);
-          return 0;
-        }
-        return previous - 1;
-      });
+    const timer = setTimeout(() => {
+      if (timeLeft === 1) {
+        setTimeLeft(0);
+        finishQuiz();
+      } else {
+        setTimeLeft((previous) => previous - 1);
+      }
     }, 1000);
 
-    return () => clearInterval(timer);
-  }, [activeQuiz, result, timeLeft]);
-
-  useEffect(() => {
-    if (activeQuiz && timeLeft === 0 && !result) {
-      finishQuiz();
-    }
-  }, [timeLeft, activeQuiz, result]);
+    return () => clearTimeout(timer);
+  }, [activeQuiz, result, timeLeft, finishQuiz]);
 
   function startQuiz(quiz) {
     setActiveQuiz(quiz);
@@ -274,7 +266,7 @@ export default function Quizzes() {
         <div className={cardStyle}>
           <div className="flex flex-wrap items-center justify-between gap-2" style={{ padding:"20px" }}>
             <div style={{ padding:"20px" }}>
-              <p className="text-sm text-slate-500">{activeQuiz.category} · {activeQuiz.level}</p>
+              <p className="text-sm text-slate-500">{activeQuiz.category} Ã‚Â· {activeQuiz.level}</p>
               <h1  className="mt-1 text-2xl font-bold text-slate-900">{activeQuiz.title}</h1>
             </div>
             <span style={{ padding:"10px" }} className="rounded-lg bg-violet-50 px-3 py-2 text-sm font-semibold text-violet-700">
@@ -413,7 +405,7 @@ export default function Quizzes() {
                   <p className="text-xs text-slate-500">{attempt.date}</p>
                 </div>
                 <span className="rounded-lg bg-violet-50 px-3 py-2 text-sm font-bold text-violet-700">
-                  {attempt.score}/{attempt.total} · {Math.round((attempt.score / attempt.total) * 100)}%
+                  {attempt.score}/{attempt.total} Ã‚Â· {Math.round((attempt.score / attempt.total) * 100)}%
                 </span>
               </div>
             ))}
@@ -423,3 +415,4 @@ export default function Quizzes() {
     </div>
   );
 }
+
