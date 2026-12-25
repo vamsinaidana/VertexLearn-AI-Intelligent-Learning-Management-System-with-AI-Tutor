@@ -89,7 +89,7 @@ export default function MainLayout() {
             <GraduationCap size={21} />
           </div>
           <div>
-            <p className="text-sm font-bold text-slate-900">Vertexon LMS</p>
+            <p className="text-sm font-bold text-slate-900">VertexLearn AI</p>
             <p className="text-[10px] font-medium tracking-wider text-slate-400">
               LEARNING PLATFORM
             </p>
@@ -120,9 +120,9 @@ export default function MainLayout() {
             </div>
             <div>
               <h2 className="text-lg font-bold tracking-tight text-white">
-                Vertexon LMS
+                VertexLearn AI
               </h2>
-              <p className="text-xs text-slate-400">LEARNING PLATFORM</p>
+              <p className="text-xs text-slate-400">LMS  with AI Tutor</p>
             </div>
           </div>
 
