@@ -179,7 +179,7 @@ export default function CoursePlayer() {
               ? "You haven't enrolled in any courses yet"
               : "No matching courses found"}
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500">
+          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500" style={{ textAlign: "center"}}>
             {enrolledCourses.length === 0
               ? "Explore the Course Catalog and enroll in a course to start your learning journey."
               : "Try searching with a different course name, category or instructor."}
