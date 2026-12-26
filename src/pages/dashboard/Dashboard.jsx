@@ -345,7 +345,7 @@ export default function Dashboard() {
             })}
           </div>
         ) : (
-          <div className="rounded-3xl border border-dashed border-violet-200 bg-white p-10 text-center shadow-sm">
+          <div className="rounded-3xl border border-dashed border-violet-200 bg-white p-10 text-center shadow-sm" style={{ padding: "30px" }}>
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-100 text-violet-700">
               <BookOpen size={32} />
             </div>
