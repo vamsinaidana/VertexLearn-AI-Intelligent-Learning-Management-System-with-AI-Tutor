@@ -232,7 +232,7 @@ export default function Certificates() {
         </div>
 
         {completedCourses.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-slate-300 bg-white px-5 py-12 text-center shadow-sm">
+          <div className="rounded-3xl border border-dashed border-slate-300 bg-white px-5 py-12 text-center shadow-sm" style={{ padding: "30px",marginTop:"20px" }}>
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-50 text-violet-500">
               <LockKeyhole size={30} />
             </div>
@@ -244,7 +244,7 @@ export default function Certificates() {
               will appear here automatically.
             </p>
             <div className="mx-auto mt-6 max-w-xs rounded-full bg-slate-100 p-1">
-              <div className="h-2 rounded-full bg-gradient-to-r from-violet-500 to-indigo-500" style={{ width: "0%" }} />
+              <div className="h-2 rounded-full bg-gradient-to-r from-violet-500 to-indigo-500" style={{ width: "0%",marginTop:"10px" }} />
             </div>
             <p className="mt-3 text-xs font-medium text-slate-400">
               Keep learning. Your achievement is ahead!
