@@ -301,7 +301,7 @@ export default function Instructor() {
                 <span className="flex items-center gap-1"><Users size={16} /> {course.students} students</span>
               </div>
 
-              <div className="mt-6 flex flex-wrap gap-2 border-t border-slate-100 pt-4">
+              <div className="mt-6 flex flex-wrap gap-2 border-t border-slate-100 pt-4" style={{ padding: "10px" }}>
                 <button onClick={() => openEditForm(course)} className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
                   <Pencil size={15} /> Edit
                 </button>
@@ -317,7 +317,7 @@ export default function Instructor() {
         </div>
       )}
 
-      <section className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" >
+      <section className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" style={{ marginTop:"20px"}}>
         <div style={{ padding: "10px" }}>
           <p className="text-sm font-semibold text-violet-600">STUDENT SUBMISSIONS</p>
           <h2 className="mt-1 text-xl font-bold text-slate-900">Assignment Reviews</h2>
@@ -327,7 +327,7 @@ export default function Instructor() {
         </div>
 
         {submittedAssignments.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-300 p-8 text-center" >
+          <div className="rounded-xl border border-dashed border-slate-300 p-8 text-center" style={{ padding: "20px" }}>
             <p className="font-semibold text-slate-700">No pending submissions</p>
             <p className="mt-1 text-sm text-slate-500">
               Student submissions will appear here.
