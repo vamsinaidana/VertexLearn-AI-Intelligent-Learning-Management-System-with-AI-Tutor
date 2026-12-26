@@ -185,9 +185,9 @@ export default function CoursePlayer() {
     : "Try searching with a different course name, category or instructor."}
 </p>
           {enrolledCourses.length === 0 ? (
-            <a  style={{ padding:"10px" }}
+            <a  style={{ padding:"10px",marginTop:"10px" }}
               href="/courses"
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-sm font-bold text-white shadow-md shadow-violet-200 transition hover:bg-violet-700" 
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-sm font-bold text-white shadow-md shadow-violet-200 transition hover:bg-violet-700"
             >
               <BookOpen size={17} /> Explore Courses
             </a>

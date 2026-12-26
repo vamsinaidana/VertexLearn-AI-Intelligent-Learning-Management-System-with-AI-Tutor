@@ -157,7 +157,7 @@ export default function Notifications() {
             </p>
           </div>
 
-          <div className="relative flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 p-3 backdrop-blur-sm" style={{ padding:"10px" }}>
+          <div className="relative flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 p-3 backdrop-blur-sm" style={{ padding:"10px" ,marginBottom:"20px"}}> 
             <div className="rounded-xl bg-white/15 p-2.5">
               <ShieldCheck size={21} />
             </div>
