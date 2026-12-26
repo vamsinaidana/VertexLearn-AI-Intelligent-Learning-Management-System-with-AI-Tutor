@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   LayoutDashboard,
   BookOpen,
@@ -48,6 +48,11 @@ function getUnreadCount() {
 export default function MainLayout() {
   const [unreadCount, setUnreadCount] = useState(getUnreadCount);
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [location.pathname]);
 
   useEffect(() => {
     const updateBadge = () => setUnreadCount(getUnreadCount());
@@ -73,7 +78,7 @@ export default function MainLayout() {
     <div className="min-h-screen bg-slate-50 md:flex">
 
       {/* Mobile Header */}
-      <header className="sticky top-0 z-40 flex h-16 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 shadow-sm md:hidden">
+      <header className="sticky top-0 z-40 flex h-16 w-full box-border items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 shadow-sm md:hidden" style={{ paddingLeft: "16px", paddingRight: "16px" }}>
         <button
           type="button"
           onClick={() => setMenuOpen(true)}

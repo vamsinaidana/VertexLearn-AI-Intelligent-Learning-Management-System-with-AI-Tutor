@@ -357,7 +357,7 @@ export default function Dashboard() {
             </p>
             <Link
               to="/courses"
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-violet-200 transition-all hover:-translate-y-1 hover:bg-violet-700"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-violet-200 transition-all hover:-translate-y-1 hover:bg-violet-700" style={{padding:"10px"}}
             >
               Explore Courses <ArrowRight size={16} />
             </Link>
